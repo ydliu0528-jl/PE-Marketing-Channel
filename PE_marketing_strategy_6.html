@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PE · Marketing Channel Strategy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+:root{
+  --navy:#0B1F3A;--navy2:#132D52;--navy3:#1A3A66;
+  --gold:#C9962A;--gold2:#E8B84B;--gold3:#F5D080;
+  --teal:#0D8C7A;--teal2:#12B09A;
+  --coral:#C94E35;--coral2:#E07058;
+  --purple:#5B3FA0;--purp2:#7C5FC0;
+  --blue:#1D6FA4;--blue2:#2E8FCC;
+  --slate:#4A6278;--white:#FFFFFF;--mist:#EEF3F8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--navy);color:#fff;min-height:100vh;overflow-x:hidden;}
+
+/* HEADER */
+.hdr{padding:28px 44px 20px;border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);position:relative;overflow:hidden;}
+.hdr::after{content:'';position:absolute;right:-60px;top:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(201,150,42,.1) 0%,transparent 70%);pointer-events:none;}
+.hdr-ey{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px;}
+.hdr-t{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px;}
+.hdr-s{font-size:12px;color:rgba(255,255,255,.4);}
+.hdr-phases{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.ph-tag{font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid;}
+
+/* LAYOUT */
+.layout{display:flex;height:calc(100vh - 108px);overflow:hidden;}
+
+/* TREE */
+.tree{width:520px;flex-shrink:0;overflow-y:auto;padding:28px 20px 40px 36px;border-right:1px solid rgba(255,255,255,.07);}
+.tree::-webkit-scrollbar{width:3px;}
+.tree::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
+
+/* DETAIL */
+.det{flex:1;overflow-y:auto;padding:32px 36px 60px;background:linear-gradient(160deg,#0E2340 0%,#091828 100%);}
+.det::-webkit-scrollbar{width:3px;}
+.det::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
+.det>div{animation:fu .22s ease;}
+@keyframes fu{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* EMPTY */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:rgba(255,255,255,.2);}
+.empty-ico{font-size:44px;margin-bottom:14px;opacity:.35;}
+
+/* ROOT NODE */
+.root-nd{background:linear-gradient(135deg,var(--gold) 0%,#A07820 100%);border-radius:13px;padding:15px 18px;cursor:pointer;transition:transform .15s,box-shadow .15s;border:1px solid rgba(255,255,255,.15);position:relative;z-index:2;}
+.root-nd:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,150,42,.3);}
+.root-nd.active{box-shadow:0 0 0 2px var(--gold3),0 8px 24px rgba(201,150,42,.3);}
+.root-lbl{font-size:11px;font-weight:700;color:rgba(11,31,58,.65);letter-spacing:.04em;}
+.root-ti{font-size:16px;font-weight:800;color:var(--navy);margin-top:2px;}
+.root-sub{font-size:11px;color:rgba(11,31,58,.55);margin-top:3px;}
+
+/* BRANCH */
+.bwrap{display:flex;margin-top:0;}
+.bline{width:2px;background:linear-gradient(to bottom,var(--gold),rgba(201,150,42,.08));margin-left:24px;flex-shrink:0;}
+.branches{flex:1;padding-left:0;}
+
+/* PHASE DIV */
+.pdiv{display:flex;align-items:center;gap:8px;margin:18px 0 10px;}
+.pdiv-line{flex:1;height:1px;background:rgba(255,255,255,.07);}
+.pdiv-lbl{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.28);white-space:nowrap;}
+
+/* CHANNEL NODE */
+.ch-nd{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:11px;cursor:pointer;transition:background .12s,transform .12s;border:1px solid transparent;margin-bottom:4px;}
+.ch-nd:hover{transform:translateX(2px);}
+.ch-nd.active{border-color:rgba(255,255,255,.14);}
+.ch-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px;}
+.ch-meta{flex:1;min-width:0;}
+.ch-ey{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:2px;}
+.ch-ti{font-size:12.5px;font-weight:700;color:#fff;line-height:1.3;}
+.ch-su{font-size:11px;color:rgba(255,255,255,.38);margin-top:2px;line-height:1.4;}
+.ch-arr{font-size:13px;color:rgba(255,255,255,.2);margin-top:7px;flex-shrink:0;transition:color .12s,transform .12s;}
+.ch-nd:hover .ch-arr,.ch-nd.active .ch-arr{color:rgba(255,255,255,.55);transform:translateX(2px);}
+
+/* SUB NODES */
+.sub-nds{margin-left:18px;margin-top:2px;padding-left:14px;border-left:1px solid rgba(255,255,255,.07);display:none;}
+.sub-nds.open{display:block;}
+.sub-nd{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer;margin-bottom:2px;transition:background .1s;border:1px solid transparent;position:relative;}
+.sub-nd::before{content:'';position:absolute;left:-15px;top:16px;width:14px;height:1px;background:rgba(255,255,255,.1);}
+.sub-nd:hover{background:rgba(255,255,255,.04);}
+.sub-nd.active{border-color:rgba(255,255,255,.1);}
+.sub-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.sub-ti{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.78);}
+.sub-tag{font-size:10px;color:rgba(255,255,255,.33);margin-top:1px;}
+
+/* DETAIL PIECES */
+.d-hdr{margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.07);}
+.d-ey{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px;}
+.d-ti{font-size:20px;font-weight:800;line-height:1.2;margin-bottom:7px;letter-spacing:-.01em;}
+.d-desc{font-size:12.5px;color:rgba(255,255,255,.48);line-height:1.65;}
+.d-sec{margin-bottom:22px;}
+.d-sec-ti{font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:9px;}
+.d-cards{display:grid;gap:8px;}
+.d-cards.g2{grid-template-columns:1fr 1fr;}
+.d-cards.g3{grid-template-columns:1fr 1fr 1fr;}
+.d-card{border-radius:9px;padding:13px 14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);}
+.d-card-lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;gap:5px;}
+.d-card-lbl .dot{width:5px;height:5px;border-radius:50%;}
+.d-card-ti{font-size:12.5px;font-weight:600;color:#fff;margin-bottom:3px;}
+.d-card-bd{font-size:11.5px;color:rgba(255,255,255,.48);line-height:1.55;}
+.d-list{list-style:none;}
+.d-list li{font-size:12px;color:rgba(255,255,255,.58);padding:5px 0 5px 15px;position:relative;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.5;}
+.d-list li:last-child{border-bottom:none;}
+.d-list li::before{content:'·';position:absolute;left:3px;color:rgba(255,255,255,.23);}
+.d-list li strong{color:rgba(255,255,255,.88);font-weight:600;}
+.d-list li.hi::before{content:'★';font-size:9px;left:0;color:var(--gold2);}
+.d-flow{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;}
+.d-fs{flex:1;min-width:88px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:11px 8px;text-align:center;position:relative;}
+.d-fs:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:11px;color:rgba(255,255,255,.18);z-index:1;}
+.d-fn{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin:0 auto 5px;}
+.d-ft{font-size:11px;font-weight:600;color:#fff;line-height:1.3;}
+.d-fsu{font-size:10px;color:rgba(255,255,255,.33);margin-top:2px;line-height:1.35;white-space:pre-line;}
+.note-bar{border-left:3px solid;border-radius:0 8px 8px 0;padding:9px 13px;font-size:11.5px;color:rgba(255,255,255,.53);line-height:1.6;margin-top:7px;}
+.note-bar strong{color:rgba(255,255,255,.83);font-weight:600;}
+
+/* GANTT */
+.gantt-wrap{overflow-x:auto;margin-top:4px;}
+.gantt{min-width:700px;font-size:11px;}
+.gantt-hdr{display:grid;grid-template-columns:140px repeat(13,1fr);gap:2px;margin-bottom:3px;}
+.gantt-hdr-cell{text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.06em;padding:4px 2px;}
+.gantt-row{display:grid;grid-template-columns:140px repeat(13,1fr);gap:2px;margin-bottom:2px;align-items:center;}
+.gantt-label{font-size:11px;color:rgba(255,255,255,.7);font-weight:500;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gantt-label span{font-size:9px;color:rgba(255,255,255,.35);display:block;font-weight:400;}
+.gantt-cell{height:22px;border-radius:3px;background:rgba(255,255,255,.04);}
+.gantt-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.04em;white-space:nowrap;overflow:hidden;padding:0 4px;}
+.gantt-section{margin-bottom:10px;}
+.gantt-sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:6px;margin-top:12px;}
+
+/* SCORING */
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.score-card{border-radius:9px;padding:12px 14px;border:1px solid;}
+.score-dim{font-size:11px;font-weight:700;color:rgba(255,255,255,.85);margin-bottom:6px;}
+.score-row{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+.score-pts{font-size:10px;font-weight:700;min-width:28px;text-align:center;padding:1px 6px;border-radius:4px;}
+.score-txt{font-size:11px;color:rgba(255,255,255,.55);}
+.score-result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;}
+.sr-card{border-radius:8px;padding:10px 12px;text-align:center;border:1px solid;}
+.sr-range{font-size:14px;font-weight:800;margin-bottom:3px;}
+.sr-label{font-size:10px;color:rgba(255,255,255,.5);line-height:1.4;}
+
+/* SERIES TABS */
+.series-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;}
+.s-tab{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);transition:all .15s;background:rgba(255,255,255,.03);}
+.s-tab.active{border-color:var(--gold2);color:var(--gold2);background:rgba(201,150,42,.1);}
+.series-content{display:none;}
+.series-content.active{display:block;}
+.series-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px;}
+.s-col-hdr{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:6px;margin-bottom:6px;text-align:center;}
+.s-item{font-size:11.5px;color:rgba(255,255,255,.6);padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.06);margin-bottom:4px;background:rgba(255,255,255,.02);line-height:1.45;cursor:default;transition:background .1s;}
+.s-item:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.82);}
+
+/* TIMELINE BAR */
+.tl{position:relative;padding-left:24px;margin-top:4px;}
+.tl::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:1.5px;background:rgba(255,255,255,.1);}
+.tl-item{position:relative;margin-bottom:14px;}
+.tl-dot{position:absolute;left:-20px;top:4px;width:9px;height:9px;border-radius:50%;border:2px solid;}
+.tl-phase{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;}
+.tl-ti{font-size:12.5px;font-weight:600;color:#fff;margin-bottom:3px;}
+.tl-body{font-size:11.5px;color:rgba(255,255,255,.48);line-height:1.55;}
+
+/* PROD SOP */
+.prod-row{display:grid;grid-template-columns:120px 1fr;gap:0;margin-bottom:2px;}
+.prod-lbl{font-size:10px;font-weight:600;color:rgba(255,255,255,.4);padding:8px 10px 8px 0;border-right:2px solid rgba(255,255,255,.08);}
+.prod-val{font-size:11.5px;color:rgba(255,255,255,.65);padding:8px 0 8px 12px;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-ey">Prominent Education · Internal Strategy Doc</div>
+  <div class="hdr-t">Marketing Channel 扩张战略</div>
+  <div class="hdr-s">点击左侧节点查看详细SOP · 品牌主账号 → KOS矩阵 → 私域社群</div>
+  <div class="hdr-phases">
+    <div class="ph-tag" style="color:#F5C96A;border-color:rgba(201,150,42,.4);background:rgba(201,150,42,.08)">第一阶段 · 品牌账号驱动</div>
+    <div class="ph-tag" style="color:#6DD4C4;border-color:rgba(13,140,122,.4);background:rgba(13,140,122,.07)">第二阶段 · KOS冷启动（同步）</div>
+    <div class="ph-tag" style="color:#B49FDA;border-color:rgba(91,63,160,.4);background:rgba(91,63,160,.07)">第三阶段 · 双轨并行（8周后）</div>
+  </div>
+</div>
+
+<div class="layout">
+<div class="tree">
+  <div class="root-nd" onclick="showD('brand')" id="node-brand">
+    <div class="root-lbl">📣 核心引流枢纽 · 外部Leads主渠道</div>
+    <div class="root-ti">品牌主账号</div>
+    <div class="root-sub">稳定generate leads · 为所有渠道兜底</div>
+  </div>
+  <div class="bwrap">
+    <div class="bline"></div>
+    <div class="branches">
+
+      <div class="pdiv"><div class="pdiv-line"></div><div class="pdiv-lbl">渠道一 · 私域社群</div><div class="pdiv-line"></div></div>
+
+      <div class="ch-nd" style="background:rgba(201,150,42,.07)" onclick="tog('priv');showD('priv')" id="node-priv">
+        <div class="ch-ico" style="background:rgba(201,150,42,.14)">🏛</div>
+        <div class="ch-meta">
+          <div class="ch-ey" style="color:var(--gold2)">Marketing全权负责</div>
+          <div class="ch-ti">私域社群运营</div>
+          <div class="ch-su">两个长期转轨社群 · 筛选→培育→转化→Sales承接</div>
+        </div>
+        <div class="ch-arr">›</div>
+      </div>
+      <div class="sub-nds open" id="sub-priv">
+        <div class="sub-nd" onclick="showD('ws-s')" id="node-ws-s">
+          <div class="sub-dot" style="background:var(--gold)"></div>
+          <div><div class="sub-ti">IGCSE → A-Level/IB 转轨社群</div><div class="sub-tag">S类 · 冲刺型家庭</div></div>
+        </div>
+        <div class="sub-nd" onclick="showD('ws-a')" id="node-ws-a">
+          <div class="sub-dot" style="background:var(--gold2)"></div>
+          <div><div class="sub-ti">KS3 → IGCSE 转轨社群</div><div class="sub-tag">A类 · 长线培养家庭</div></div>
+        </div>
+        <div class="sub-nd" onclick="showD('gantt')" id="node-gantt">
+          <div class="sub-dot" style="background:var(--gold3)"></div>
+          <div><div class="sub-ti">第一场活动时间线 · 甘特图</div><div class="sub-tag">7.8-7.9 · 策划→宣传→执行→运营</div></div>
+        </div>
+      </div>
+
+      <div class="pdiv"><div class="pdiv-line"></div><div class="pdiv-lbl">渠道二 · KOS顾问IP</div><div class="pdiv-line"></div></div>
+
+      <div class="ch-nd" style="background:rgba(29,111,164,.07)" onclick="tog('kos');showD('kos')" id="node-kos">
+        <div class="ch-ico" style="background:rgba(29,111,164,.14)">🎙</div>
+        <div class="ch-meta">
+          <div class="ch-ey" style="color:var(--blue2)">两账号同步启动 · 8周冷启动</div>
+          <div class="ch-ti">顾问IP账号矩阵</div>
+          <div class="ch-su">集中拍摄 · 单观点+字幕 · Marketing+Sales协作</div>
+        </div>
+        <div class="ch-arr">›</div>
+      </div>
+      <div class="sub-nds" id="sub-kos">
+        <div class="sub-nd" onclick="showD('board')" id="node-board">
+          <div class="sub-dot" style="background:var(--blue)"></div>
+          <div><div class="sub-ti">账号一 · Boarding School家长顾问号</div><div class="sub-tag">孩子在英寄宿 · 家长在国内</div></div>
+        </div>
+        <div class="sub-nd" onclick="showD('trans')" id="node-trans">
+          <div class="sub-dot" style="background:var(--purp2)"></div>
+          <div><div class="sub-ti">账号二 · 转轨规划顾问号</div><div class="sub-tag">KS3→IGCSE→A-Level/IB</div></div>
+        </div>
+        <div class="sub-nd" onclick="showD('prod')" id="node-prod">
+          <div class="sub-dot" style="background:#9B7FD4"></div>
+          <div><div class="sub-ti">内容生产SOP · 拍摄计划</div><div class="sub-tag">周产量 · 拍摄时间 · 发布节奏</div></div>
+        </div>
+        <div class="sub-nd" onclick="showD('kos-tl')" id="node-kos-tl">
+          <div class="sub-dot" style="background:#7C9FD4"></div>
+          <div><div class="sub-ti">8周运营时间线</div><div class="sub-tag">6.28启动 → 8月底完成冷启动</div></div>
+        </div>
+      </div>
+
+      <div class="pdiv"><div class="pdiv-line"></div><div class="pdiv-lbl">渠道三 · 垂类干货</div><div class="pdiv-line"></div></div>
+
+      <div class="ch-nd" style="background:rgba(13,140,122,.07)" onclick="showD('hist')" id="node-hist">
+        <div class="ch-ico" style="background:rgba(13,140,122,.14)">📜</div>
+        <div class="ch-meta">
+          <div class="ch-ey" style="color:var(--teal2)">垂类精准 · 知识库建设</div>
+          <div class="ch-ti">历史科目干货号</div>
+          <div class="ch-su">小众高价值 · 老师proofread · 自动化发布</div>
+        </div>
+        <div class="ch-arr">›</div>
+      </div>
+
+      <div class="ch-nd" style="background:rgba(201,78,53,.06)" onclick="showD('englit')" id="node-englit">
+        <div class="ch-ico" style="background:rgba(201,78,53,.14)">📖</div>
+        <div class="ch-meta">
+          <div class="ch-ey" style="color:var(--coral2)">内容复用 · Mia负责</div>
+          <div class="ch-ti">English Literature 干货内容</div>
+          <div class="ch-su">每周至少1条 · 品牌号+朋友圈+公众号分发</div>
+        </div>
+        <div class="ch-arr">›</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="det" id="det">
+  <div class="empty"><div class="empty-ico">←</div><div style="font-size:13px;line-height:1.6;max-width:220px">点击左侧任意节点<br>查看详细SOP</div></div>
+</div>
+</div>
+
+<script>
+const D = {};
+
+D.brand = {color:'#C9962A',ey:'核心引流枢纽 · 品牌主账号',ti:'品牌主账号 · 外部Leads主要来源',
+desc:'品牌主账号是PE最重要的外部lead生成渠道，必须保持稳定高质量输出，为私域社群、KOS矩阵以及所有其他渠道持续兜底。无论其他渠道运营情况如何，品牌账号始终是第一优先级。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">核心定位（四大功能）</div>
+<div class="d-cards g2">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#C9962A"></div>主引流渠道</div><div class="d-card-ti">稳定Generate外部Leads</div><div class="d-card-bd">品牌账号是PE与外部潜在客户的第一接触点，不依赖KOS冷启动进度，独立产出稳定leads流量，为所有下游渠道兜底</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#C9962A"></div>活动宣传平台</div><div class="d-card-ti">Workshop & 速销活动总入口</div><div class="d-card-bd">所有私域社群的Workshop活动、速销活动的报名入口均挂载于品牌号，是活动触达家长的唯一官方渠道</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#E8B84B"></div>品牌专业背书</div><div class="d-card-ti">建立机构层面信任</div><div class="d-card-bd">课程硬广 / 成绩案例 / 教师资质 / 学科干货内容，为KOS顾问IP号提供机构背书，让家长在关注个人账号前已认知PE品牌</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#E8B84B"></div>KOS联动枢纽</div><div class="d-card-ti">矩阵协同中心</div><div class="d-card-bd">顾问IP号发布内容后，品牌号在活动节点同步预热；干货内容以品牌号作为主要分发平台，形成流量正循环</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">三阶段角色</div>
+<div class="d-flow">
+<div class="d-fs"><div class="d-fn" style="background:rgba(201,150,42,.2);color:#C9962A">1</div><div class="d-ft">第一阶段</div><div class="d-fsu">唯一主引流渠道\n品牌账号独立驱动</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(201,150,42,.2);color:#C9962A">2</div><div class="d-ft">第二阶段</div><div class="d-fsu">仍是主力\nKOS同步冷启动</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(201,150,42,.2);color:#C9962A">3</div><div class="d-ft">第三阶段</div><div class="d-fsu">双轨并行\n品牌号持续兜底</div></div>
+</div></div>`};
+
+D.priv = {color:'#C9962A',ey:'私域社群 · Marketing全权负责',ti:'私域社群运营',
+desc:'两个长期转轨主题社群，以Workshop直播为入群hook，入群后作为长期资讯/活动/内容池持续运营。Marketing负责全链路，发现有意向Lead后移交Sales 1v1承接。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">两个社群的核心目的</div>
+<div class="d-cards g2">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#C9962A"></div>社群一</div><div class="d-card-ti">IGCSE → A-Level/IB 转轨社群</div><div class="d-card-bd">针对S类家庭，帮助家长理解转轨规划逻辑，持续分享相关资讯、Workshop、考试资讯，形成长期粘性</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#E8B84B"></div>社群二</div><div class="d-card-ti">KS3 → IGCSE 转轨社群</div><div class="d-card-bd">针对A类家庭，建立「现在建基础」的长期规划意识，持续输出能力评估和学习路径内容</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">社群定位：长期内容池（非固定周期）</div>
+<ul class="d-list">
+<li>入群hook是Workshop直播，但进群后价值在于<strong>持续的资讯/活动/内容分享</strong></li>
+<li>定期在群内分享：考试资讯 / 新Workshop预告 / 相关干货内容 / 限时活动</li>
+<li class="hi">关键逻辑：让家长觉得「留在这个群有价值」，而不是被运营</li>
+</ul></div>
+<div class="d-sec"><div class="d-sec-ti">分工边界</div>
+<div class="d-flow">
+<div class="d-fs"><div class="d-fn" style="background:rgba(201,150,42,.2);color:#C9962A">1</div><div class="d-ft">宣传引流</div><div class="d-fsu">Marketing\n品牌号推广活动</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(201,150,42,.2);color:#C9962A">2</div><div class="d-ft">筛选评分</div><div class="d-fsu">Marketing\n表单+Lead评分</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(201,150,42,.2);color:#C9962A">3</div><div class="d-ft">入群运营</div><div class="d-fsu">Marketing\n长期内容维护</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(201,150,42,.2);color:#C9962A">4</div><div class="d-ft">Lead识别</div><div class="d-fsu">Marketing\n标记移交</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(13,140,122,.2);color:#0D8C7A">5</div><div class="d-ft">1v1承接</div><div class="d-fsu">Sales\n诊断→转化</div></div>
+</div></div>`};
+
+D['ws-s'] = {color:'#C9962A',ey:'社群一 · S类',ti:'IGCSE → A-Level/IB 转轨社群',
+desc:'以转轨规划直播为入群hook，吸引Year 10-13、有明确考试节点的家庭入群。直播是引流工具，社群是长期运营阵地。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">Lead筛选标准 · 5维度评分模型</div>
+<div class="score-grid">
+<div class="score-card" style="border-color:rgba(201,150,42,.25);background:rgba(201,150,42,.06)">
+<div class="score-dim">① 课程匹配度</div>
+<div class="score-row"><span class="score-pts" style="background:rgba(46,125,82,.2);color:#7DC4A0">2分</span><span class="score-txt">IGCSE/A-Level在读，明确转轨需求</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,150,42,.2);color:#F5C96A">1分</span><span class="score-txt">国际学校在读，课程不确定</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,78,53,.2);color:#F0A08C">0分</span><span class="score-txt">非英式课程体系</span></div>
+</div>
+<div class="score-card" style="border-color:rgba(201,150,42,.25);background:rgba(201,150,42,.06)">
+<div class="score-dim">② 时间节点清晰度</div>
+<div class="score-row"><span class="score-pts" style="background:rgba(46,125,82,.2);color:#7DC4A0">2分</span><span class="score-txt">有明确考试/转学时间节点</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,150,42,.2);color:#F5C96A">1分</span><span class="score-txt">大致时间范围，无明确节点</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,78,53,.2);color:#F0A08C">0分</span><span class="score-txt">无时间意识，目标模糊</span></div>
+</div>
+<div class="score-card" style="border-color:rgba(201,150,42,.25);background:rgba(201,150,42,.06)">
+<div class="score-dim">③ 需求具体程度</div>
+<div class="score-row"><span class="score-pts" style="background:rgba(46,125,82,.2);color:#7DC4A0">2分</span><span class="score-txt">能说明具体科目/exam board/问题</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,150,42,.2);color:#F5C96A">1分</span><span class="score-txt">大致需求，能说明年级</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,78,53,.2);color:#F0A08C">0分</span><span class="score-txt">「想提高英语」等模糊表达</span></div>
+</div>
+<div class="score-card" style="border-color:rgba(201,150,42,.25);background:rgba(201,150,42,.06)">
+<div class="score-dim">④ 配合意愿</div>
+<div class="score-row"><span class="score-pts" style="background:rgba(46,125,82,.2);color:#7DC4A0">2分</span><span class="score-txt">主动提交材料/成绩/试卷</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,150,42,.2);color:#F5C96A">1分</span><span class="score-txt">填写了基本信息</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,78,53,.2);color:#F0A08C">0分</span><span class="score-txt">不愿提供任何信息</span></div>
+</div>
+</div>
+<div class="score-card" style="border-color:rgba(201,150,42,.25);background:rgba(201,150,42,.06);margin-top:8px">
+<div class="score-dim">⑤ 预算匹配（可选填，不强制）</div>
+<div class="score-row"><span class="score-pts" style="background:rgba(46,125,82,.2);color:#7DC4A0">2分</span><span class="score-txt">明确可接受10小时以上课包</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,150,42,.2);color:#F5C96A">1分</span><span class="score-txt">未明确，但无明显价格阻力</span></div>
+<div class="score-row"><span class="score-pts" style="background:rgba(201,78,53,.2);color:#F0A08C">0分</span><span class="score-txt">明显价格敏感或要求保证结果</span></div>
+</div>
+<div class="score-result">
+<div class="sr-card" style="border-color:rgba(46,125,82,.35);background:rgba(46,125,82,.1)"><div class="sr-range" style="color:#7DC4A0">8-10分</div><div class="sr-label">直接邀请入群<br>或安排1v1诊断</div></div>
+<div class="sr-card" style="border-color:rgba(201,150,42,.35);background:rgba(201,150,42,.08)"><div class="sr-range" style="color:#F5C96A">5-7分</div><div class="sr-label">邀请入群<br>长期培育</div></div>
+<div class="sr-card" style="border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03)"><div class="sr-range" style="color:rgba(255,255,255,.4)">0-4分</div><div class="sr-label">内容池维护<br>不占销售资源</div></div>
+</div>
+</div>
+<div class="d-sec"><div class="d-sec-ti">标签打标系统（报名表单字段）</div>
+<ul class="d-list">
+<li><strong>自动打标</strong>：年级 / 地区 / 学校类型 / 课程体系 / Exam Board / 关注科目 / 考试时间</li>
+<li><strong>人工补标</strong>：Marketing看完表单后补充：需求紧迫度 / 家长活跃度 / 材料提交情况</li>
+<li><strong>移交标记</strong>（满足任一即触发）：主动询问课包价格 / 提交完整材料 / 说明明确节点并询问具体方案</li>
+</ul></div>`};
+
+D['ws-a'] = {color:'#E8B84B',ey:'社群二 · A类',ti:'KS3 → IGCSE 转轨社群',
+desc:'针对Year 7-9家庭，触发「孩子现在的英语是日常英语而非学术英语」的认知缺口，建立长期规划意识。社群作为长期资讯池，LTV最高。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">核心价值主张</div>
+<ul class="d-list">
+<li>「现在建基础，比到IGCSE再救火便宜得多」—— 把长期焦虑转化为当下行动</li>
+<li>社群持续输出：KS3学术能力建设资讯 / IGCSE Readiness评估机会 / 升学规划参考</li>
+<li class="hi">A类家长一旦信任建立几乎不会流失，是PE客群中LTV最高的群体</li>
+</ul></div>
+<div class="d-sec"><div class="d-sec-ti">与S类社群的核心差异</div>
+<div class="d-cards g2">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#E8B84B"></div>A类社群</div><div class="d-card-ti">长期焦虑驱动</div><div class="d-card-bd">「未来怕接不住IGCSE」· 用长期风险而非当前紧迫感驱动 · 社群内容以能力建设和规划为主</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#C9962A"></div>S类社群</div><div class="d-card-ti">考试节点驱动</div><div class="d-card-bd">「Mock/考试/转学有明确时间」· 用紧迫感驱动 · 社群内容以备考策略和转轨规划为主</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">Cross-sell升级路径</div>
+<div class="d-flow">
+<div class="d-fs"><div class="d-fn" style="background:rgba(232,184,75,.2);color:#E8B84B">A</div><div class="d-ft">KS3社群</div><div class="d-fsu">能力建设\n资讯积累</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(232,184,75,.2);color:#E8B84B">→</div><div class="d-ft">IGCSE Ready</div><div class="d-fsu">Readiness评估\n发现具体问题</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(232,184,75,.2);color:#E8B84B">→</div><div class="d-ft">IGCSE课程</div><div class="d-fsu">学科辅导\n开始付费</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(201,150,42,.3);color:#C9962A">→</div><div class="d-ft">S类冲刺</div><div class="d-fsu">升入S类社群\n高价值转化</div></div>
+</div></div>`};
+
+D.gantt = {color:'#F5D080',ey:'第一场活动 · 完整执行时间线',ti:'7.8/7.9 转轨直播 · 甘特图 SOP',
+desc:'从今天（6.28）开始到活动结束后运营阶段的完整时间线。每个任务标注负责人和具体交付物。活动结束后本SOP可复用于后续每场活动。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">责任人图例</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+<span style="font-size:11px;padding:3px 10px;border-radius:4px;background:rgba(201,150,42,.2);color:#F5C96A;font-weight:600">Duo · 策划统筹</span>
+<span style="font-size:11px;padding:3px 10px;border-radius:4px;background:rgba(29,111,164,.2);color:#7DC4EE;font-weight:600">Marketing · 宣传执行</span>
+<span style="font-size:11px;padding:3px 10px;border-radius:4px;background:rgba(13,140,122,.2);color:#6DD4C4;font-weight:600">Sales · 活动执行</span>
+<span style="font-size:11px;padding:3px 10px;border-radius:4px;background:rgba(91,63,160,.2);color:#B49FDA;font-weight:600">Mia · 剪辑运营</span>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">完整甘特图（6.28 → 7.20+）</div>
+<div class="gantt-wrap"><div class="gantt">
+<div class="gantt-hdr">
+<div class="gantt-hdr-cell" style="text-align:left">任务</div>
+<div class="gantt-hdr-cell">6/28</div><div class="gantt-hdr-cell">6/29</div><div class="gantt-hdr-cell">6/30</div>
+<div class="gantt-hdr-cell">7/1</div><div class="gantt-hdr-cell">7/2</div><div class="gantt-hdr-cell">7/3</div><div class="gantt-hdr-cell">7/4</div>
+<div class="gantt-hdr-cell">7/5</div><div class="gantt-hdr-cell">7/6</div><div class="gantt-hdr-cell">7/7</div>
+<div class="gantt-hdr-cell" style="color:#F5C96A;font-weight:800">7/8-9</div>
+<div class="gantt-hdr-cell">7/10</div><div class="gantt-hdr-cell">7/11+</div>
+</div>
+
+<div class="gantt-sec-lbl">▌策划阶段（Duo + Sales）</div>
+${ganttRow('确认活动主题&嘉宾',[2,3],0,'#C9962A','Duo+Sales')}
+${ganttRow('设计报名表单字段',[2,4],0,'#C9962A','Duo')}
+${ganttRow('确定活动流程框架',[2,4],0,'#C9962A','Duo+Sales')}
+${ganttRow('Lead评分标准确认',[2,4],0,'#C9962A','Duo')}
+
+<div class="gantt-sec-lbl">▌宣传阶段（Marketing · Sales朋友圈协助）</div>
+${ganttRow('设计宣传海报物料',[3,5],0,'#1D6FA4','Marketing')}
+${ganttRow('品牌号发布活动预告',[3,6],0,'#1D6FA4','Marketing')}
+${ganttRow('开放报名表单',[5,10],0,'#1D6FA4','Marketing')}
+${ganttRow('Sales朋友圈同步互动推送',[6,10],0,'#0D8C7A','Sales')}
+${ganttRow('Lead实时评分&打标',[5,10],0,'#1D6FA4','Marketing')}
+${ganttRow('高分Lead（未回复）定向私信',[7,10],0,'#1D6FA4','Marketing')}
+
+<div class="gantt-sec-lbl">▌正式活动（Marketing + Sales）</div>
+${ganttRow('活动技术准备&彩排',[10,11],0,'#0D8C7A','Sales')}
+${ganttRow('🔴 直播活动执行',[11,12],0,'#C9962A','Marketing+Sales')}
+${ganttRow('实时Lead标记（与直播同步）',[11,12],0,'#1D6FA4','Marketing')}
+
+<div class="gantt-sec-lbl">▌活动后（Mia）</div>
+${ganttRow('精华视频剪辑',[11,12],0,'#5B3FA0','Mia')}
+${ganttRow('发布活动回顾内容',[12,13],0,'#5B3FA0','Mia')}
+${ganttRow('社群入群邀请发送',[11,12],0,'#5B3FA0','Mia')}
+${ganttRow('Lead移交Sales跟进',[11,13],0,'#5B3FA0','Mia')}
+
+<div class="gantt-sec-lbl">▌社群长期运营（Mia）</div>
+${ganttRow('社群日常内容维护',[11,13],0,'#5B3FA0','Mia（持续）')}
+</div></div></div>
+
+<div class="note-bar" style="border-color:var(--gold2);background:rgba(201,150,42,.06)"><strong>复用说明：</strong>本SOP在第一场活动验证后即可作为标准模板，后续每月活动按此流程复用，仅需替换活动主题和时间节点。</div>`};
+
+D.kos = {color:'#1D6FA4',ey:'KOS矩阵 · 两账号同步启动',ti:'顾问IP账号矩阵 · 整体策略',
+desc:'两个顾问IP账号同步于2026年6月28日启动冷启动，预计8周完成基础人设建立和初步精准受众积累，进入双轨并行阶段。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">两账号定位对比</div>
+<div class="d-cards g2">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#1D6FA4"></div>账号一</div><div class="d-card-ti">Boarding School 家长顾问号</div><div class="d-card-bd">聚焦孩子在英寄宿、家长在国内的特定场景，以真实case为内容素材，差异化极强</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#5B3FA0"></div>账号二</div><div class="d-card-ti">转轨规划顾问号</div><div class="d-card-bd">KS3→IGCSE→A-Level/IB全链路规划，精准吸引有长期规划意识的S/A类家长</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">协同优势：同一拍摄Session双账号产出</div>
+<ul class="d-list">
+<li>两账号内容生产SOP完全一致，可在<strong>同一次集中拍摄</strong>中同步产出两账号内容</li>
+<li>Marketing提供两套选题框架，Sales在同一拍摄日分别录制，效率最大化</li>
+<li>话题方向不同但制作流程统一，无额外人力成本</li>
+<li class="hi">建议每周固定1个拍摄半天，两账号内容同步产出</li>
+</ul></div>`};
+
+D.board = {color:'#1D6FA4',ey:'顾问IP号 · 账号一',ti:'Boarding School 家长顾问号',
+desc:'定位孩子在英国寄宿学校、家长在国内的特定群体。Sales手上有真实boarding school案例，内容有第一手素材，天然差异化。未来可进一步打造这一群体的专属社群。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">账号定位</div>
+<div class="d-cards g2">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#1D6FA4"></div>核心人设</div><div class="d-card-ti">懂boarding school体系的学术顾问</div><div class="d-card-bd">了解英国寄宿学校的学习环境和挑战，帮异地家长理解孩子真实处境并给出专业判断</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#2E8FCC"></div>差异化优势</div><div class="d-card-ti">真实Case作为内容素材</div><div class="d-card-bd">Sales手上的真实boarding school案例，提供第一手内容素材，天然区别于纯理论型账号</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">内容方向示例</div>
+<ul class="d-list">
+<li>《孩子在英国boarding school成绩下滑，家长在国内能做什么》</li>
+<li>《为什么boarding school的孩子GCSE反而更容易失分》</li>
+<li>《异地家长怎么判断孩子是真的没问题还是在报喜不报忧》</li>
+<li>《boarding school老师说孩子fine，但Mock成绩不好看——这两件事不矛盾》</li>
+</ul></div>
+<div class="d-sec"><div class="d-sec-ti">未来社群延伸方案</div>
+<ul class="d-list">
+<li class="hi">当账号积累到一定规模（建议500+精准粉丝），可打造<strong>「Boarding School家长交流群」</strong></li>
+<li>定位：异地家长经验交流 + PE顾问定期答疑，形成私域社区</li>
+<li>入群方式：关注账号并私信「boarding」即可申请，Marketing审核后邀请</li>
+<li>价值：家长之间的横向连接产生粘性，顾问的纵向专业价值提升信任</li>
+</ul></div>`};
+
+D.trans = {color:'#5B3FA0',ey:'顾问IP号 · 账号二',ti:'转轨规划顾问号',
+desc:'KS3→IGCSE→A-Level/IB长期规划导向，精准吸引有规划意识的S类和A类家长，内容聚焦判断型、认知升级型和升学规划型。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">内容框架（三类核心）</div>
+<div class="d-cards g3">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#5B3FA0"></div>判断型</div><div class="d-card-ti">每周1-2次 · 主力</div><div class="d-card-bd">有明确立场的单一观点，开头10秒亮出判断，90-150秒，结尾不要CTA</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#7C5FC0"></div>认知升级型</div><div class="d-card-ti">每周1次</div><div class="d-card-bd">针对高教育背景家长，信息密度高，转发率最高，字幕完整</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#9B7FD4"></div>升学规划型</div><div class="d-card-ti">交错发布</div><div class="d-card-bd">顾问给出具体路径建议，体现全局视野，超越「补课」定位</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">选题示例</div>
+<ul class="d-list">
+<li>《我不建议大多数学生选A-Level Economics——这是我的判断》</li>
+<li>《IGCSE拿了A*，为什么A-Level第一次考试就掉到C》</li>
+<li>《IB vs A-Level申请英国大学——我见过太多家庭选错》</li>
+<li>《Year 10现在选科，哪些决定会影响三年后的大学申请》</li>
+</ul></div>`};
+
+D.prod = {color:'#7C5FC0',ey:'两账号通用 · 内容生产SOP',ti:'拍摄计划 · 周产量 · 发布节奏',
+desc:'两个顾问IP账号共用同一套内容生产SOP，每周固定1个拍摄半天，同步产出两个账号内容，无额外人力成本。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">每周内容生产数字</div>
+<div class="d-cards g3">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#7C5FC0"></div>拍摄时间</div><div class="d-card-ti">每周2-3小时</div><div class="d-card-bd">固定1个拍摄session，两账号内容同场产出</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#7C5FC0"></div>单次产出</div><div class="d-card-ti">6-8条原始素材</div><div class="d-card-bd">每账号3-4条，每条专注单一观点，90-150秒，无需复杂剪辑</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#7C5FC0"></div>后期时间</div><div class="d-card-ti">每条约30-45分钟</div><div class="d-card-bd">拉片+添加字幕，无需专职剪辑，Sales/Marketing可自行完成</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">完整生产流程</div>
+<div class="d-flow">
+<div class="d-fs"><div class="d-fn" style="background:rgba(124,95,192,.2);color:#9B7FD4">1</div><div class="d-ft">选题策划</div><div class="d-fsu">Marketing出框架\n每周一完成</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(124,95,192,.2);color:#9B7FD4">2</div><div class="d-ft">内容审核</div><div class="d-fsu">Sales double check\n专业准确性</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(124,95,192,.2);color:#9B7FD4">3</div><div class="d-ft">集中拍摄</div><div class="d-fsu">固定半天\n两账号同步产出</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(124,95,192,.2);color:#9B7FD4">4</div><div class="d-ft">后期处理</div><div class="d-fsu">拉片+字幕\n30-45min/条</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(124,95,192,.2);color:#9B7FD4">5</div><div class="d-ft">排期发布</div><div class="d-fsu">按节奏发布\n不堆积同发</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">每周发布节奏</div>
+<div class="d-cards g2">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#1D6FA4"></div>账号一 · Boarding School</div><div class="d-card-ti">每周3-5条</div><div class="d-card-bd">冷启动期每周3条，内容积累后可增至5条 · 建议周二/周四/周六发布</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#5B3FA0"></div>账号二 · 转轨规划</div><div class="d-card-ti">每周3-5条</div><div class="d-card-bd">判断型为主，辅以认知升级型 · 建议周一/周三/周五，与账号一错峰</div></div>
+</div></div>
+<div class="note-bar" style="border-color:#7C5FC0;background:rgba(124,95,192,.06)"><strong>出镜形式：</strong>画外音+试卷/屏幕/白板为主视觉，聚焦单一观点。不要脸怼镜头+大字幕+励志背景音乐。字幕完整，家长通常静音观看。</div>`};
+
+D['kos-tl'] = {color:'#2E8FCC',ey:'KOS矩阵 · 8周运营时间线',ti:'6.28启动 → 8月底完成冷启动',
+desc:'两账号同步启动，8周分三个阶段完成从冷启动到初步转化。每个阶段有明确目标和成功标准。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">8周运营路线图</div>
+<div class="tl">
+<div class="tl-item">
+<div class="tl-dot" style="background:rgba(46,143,204,.3);border-color:#2E8FCC"></div>
+<div class="tl-phase" style="color:#2E8FCC">Week 1-2（6.28-7.11）· 账号搭建</div>
+<div class="tl-ti">账号注册 · Bio设计 · 首批内容备稿</div>
+<div class="tl-body">完成两账号注册和主页设计 / 各备6-8条首发内容 / 确认拍摄第一批素材 / 建立内容排期表<br><strong style="color:rgba(255,255,255,.7)">目标：</strong>账号上线，首批内容发布</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot" style="background:rgba(46,143,204,.3);border-color:#2E8FCC"></div>
+<div class="tl-phase" style="color:#2E8FCC">Week 3-5（7.12-8.1）· 内容积累</div>
+<div class="tl-ti">保持发布节奏 · 观察数据 · 调整方向</div>
+<div class="tl-body">每周固定发布，保持节奏稳定 / 观察完播率/收藏率/评论质量 / 根据数据找出表现最好的内容类型并加大比重<br><strong style="color:rgba(255,255,255,.7)">目标：</strong>每账号积累20+条内容，找到1-2个高反响选题方向</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot" style="background:rgba(46,143,204,.3);border-color:#2E8FCC"></div>
+<div class="tl-phase" style="color:#2E8FCC">Week 6-8（8.2-8.22）· 初步转化</div>
+<div class="tl-ti">精准受众积累 · 私信开始出现 · 与品牌号联动</div>
+<div class="tl-body">开始出现家长主动私信（问学科/问顾问）/ 与品牌号活动节点联动 / Boarding School账号评估是否启动社群<br><strong style="color:rgba(255,255,255,.7)">冷启动成功标准：</strong>账号开始出现家长主动私信，且私信内容是具体的学科/规划问题（而非问价格）</div>
+</div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">数据追踪（每周Review）</div>
+<ul class="d-list">
+<li><strong>追这些</strong>：完播率（目标>50%）/ 收藏率（目标>5%）/ 私信质量（问学科而非问价格）/ 转发率</li>
+<li><strong>不追这些</strong>：涨粉速度 / 点赞数 / 爆款率——追爆款会迫使内容向大众化偏移</li>
+<li class="hi">粉丝增长速度因内容质量和话题差异而异，不设硬性目标——关注私信质量和互动深度比关注涨粉速度更重要</li>
+</ul></div>`};
+
+D.hist = {color:'#0D8C7A',ey:'干货账号 · 垂类精准 · Duo全权负责',ti:'历史科目干货号',
+desc:'小众垂类精准路线。History辅导资源稀缺，PE有专业老师资源，内容聚焦IGCSE/A-Level/通用历史话题，不细分考试局。通过知识库建设实现内容制作半自动化。（Duo全权负责）',
+html:`
+<div class="d-sec"><div class="d-sec-ti">战略定位</div>
+<div class="d-cards g2">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#0D8C7A"></div>市场缺口</div><div class="d-card-ti">小众高价值赛道</div><div class="d-card-bd">历史/人文类学生极难找到合适辅导老师，PE有专业资源，内容天然差异化，无需与大平台竞争</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#12B09A"></div>长期价值</div><div class="d-card-ti">知识库 + 自动化</div><div class="d-card-bd">历史内容系统化积累成知识库，未来作为社交媒体运营插件，内容制作半自动化，边际成本趋近零</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">内容生产SOP</div>
+<div class="d-flow">
+<div class="d-fs"><div class="d-fn" style="background:rgba(13,140,122,.2);color:#12B09A">1</div><div class="d-ft">Marketing出idea</div><div class="d-fsu">提供选题方向\n话题框架</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(13,140,122,.2);color:#12B09A">2</div><div class="d-ft">老师Proofread</div><div class="d-fsu">专业准确性\n审核把关</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(13,140,122,.2);color:#12B09A">3</div><div class="d-ft">格式转化</div><div class="d-fsu">Marketing转化为\n小红书适合格式</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(13,140,122,.2);color:#12B09A">4</div><div class="d-ft">归档知识库</div><div class="d-fsu">内容结构化\n分类存储</div></div>
+<div class="d-fs"><div class="d-fn" style="background:rgba(13,140,122,.2);color:#12B09A">5</div><div class="d-ft">发布</div><div class="d-fsu">未来实现\n半自动化</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">内容范围（IGCSE / A-Level / 通用历史话题）</div>
+<ul class="d-list">
+<li><strong>IGCSE History</strong>：核心考点 / Paper分析 / Essay结构 / Exam technique</li>
+<li><strong>A-Level History</strong>：史料分析框架 / 论文写作 / 考官评分逻辑</li>
+<li><strong>通用历史话题</strong>：重大历史事件解读 / 历史思维方式 / 如何学好历史</li>
+
+</ul></div>
+<div class="d-sec"><div class="d-sec-ti">知识库建设三阶段</div>
+<div class="tl">
+<div class="tl-item"><div class="tl-dot" style="background:rgba(13,140,122,.3);border-color:#0D8C7A"></div><div class="tl-phase" style="color:#0D8C7A">第一阶段（1-3个月）</div><div class="tl-ti">建立内容生产流程</div><div class="tl-body">老师与Marketing磨合，确定proofread标准和内容格式，建立基本分类体系</div></div>
+<div class="tl-item"><div class="tl-dot" style="background:rgba(13,140,122,.3);border-color:#0D8C7A"></div><div class="tl-phase" style="color:#0D8C7A">第二阶段（3-6个月）</div><div class="tl-ti">内容系统化归档</div><div class="tl-body">按主题/年级分类，建立内容索引，形成可检索的知识库</div></div>
+<div class="tl-item"><div class="tl-dot" style="background:rgba(13,140,122,.3);border-color:#0D8C7A"></div><div class="tl-phase" style="color:#0D8C7A">第三阶段（6个月+）</div><div class="tl-ti">半自动化发布</div><div class="tl-body">探索内容制作自动化工具，知识库内容直接转化为发布格式，降低边际生产成本</div></div>
+</div></div>`};
+
+D.englit = {color:'#C94E35',ey:'English Literature · Mia负责',ti:'English Literature 干货内容',
+desc:'English Literature内容在PE的marketing实践中有经过验证的引流价值——广告效果好、吸引了解其他科目的Leads。以品牌号为主要发布平台，每周至少1条，同步转化为销售朋友圈内容。',
+html:`
+<div class="d-sec"><div class="d-sec-ti">发布渠道 & 频率</div>
+<div class="d-cards g3">
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#C94E35"></div>品牌号小红书</div><div class="d-card-ti">每周至少1条</div><div class="d-card-bd">主要发布阵地，图文/视频格式，配合品牌号整体内容节奏，有搜索留存价值</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#E07058"></div>销售朋友圈</div><div class="d-card-ti">每周同步转化</div><div class="d-card-bd">每条干货内容由Mia同步改写为朋友圈版本，由销售发布，触达已添加的潜在客户</div></div>
+<div class="d-card"><div class="d-card-lbl"><div class="dot" style="background:#F08070"></div>公众号</div><div class="d-card-ti">深度内容</div><div class="d-card-bd">长文/深度内容发布，有搜索和收藏价值，适合认知升级类系列文章</div></div>
+</div></div>
+<div class="d-sec"><div class="d-sec-ti">五大系列内容库（点击系列查看具体选题）</div>
+<div class="series-tabs">
+<div class="s-tab active" onclick="showSeries(0)">系列一 · Essay写作方法论</div>
+<div class="s-tab" onclick="showSeries(1)">系列二 · Literary Analysis</div>
+<div class="s-tab" onclick="showSeries(2)">系列三 · CIE专项</div>
+<div class="s-tab" onclick="showSeries(3)">系列四 · Edexcel专项</div>
+<div class="s-tab" onclick="showSeries(4)">系列五 · IGCSE→A-Level衔接</div>
+</div>
+<div class="series-content active" id="s0">
+<div class="series-cols">
+<div><div class="s-col-hdr" style="background:rgba(201,150,42,.15);color:#F5C96A">结构与审题</div>
+<div class="s-item">《Literature Essay开头段：考官最想看到什么》</div>
+<div class="s-item">《为什么你的Essay论点总是不够sharp——审题的3个关键步骤》</div>
+<div class="s-item">《Essay结尾怎么写才不是在重复开头》</div>
+<div class="s-item">《读完题目的第一件事不是写，是这个》</div>
+<div class="s-item">《IGCSE vs A-Level Essay题目要求有什么本质区别》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(201,150,42,.15);color:#F5C96A">Analysis深度</div>
+<div class="s-item">《为什么你的分析总被批「too descriptive」——narrative vs analysis的真正区别》</div>
+<div class="s-item">《一句话引文能写出多少层分析——从表层到深层的完整示范》</div>
+<div class="s-item">《「The author uses metaphor to...」之后应该写什么》</div>
+<div class="s-item">《Context怎么用才能加分——大多数学生用错了》</div>
+<div class="s-item">《A-Level Essay：怎么在分析中体现critical perspective》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(201,150,42,.15);color:#F5C96A">真实批改案例</div>
+<div class="s-item">《同一道题，5分和9分的Essay到底差在哪——完整对比》</div>
+<div class="s-item">《这篇Essay考官会给几分？逐段批注》</div>
+<div class="s-item">《把一段「描述性」分析改成「分析性」分析——完整改稿过程》</div>
+<div class="s-item">《A-Level考官批注真实案例：这篇essay差在哪里》</div>
+</div>
+</div></div>
+
+<div class="series-content" id="s1">
+<div class="series-cols">
+<div><div class="s-col-hdr" style="background:rgba(91,63,160,.2);color:#B49FDA">语言分析</div>
+<div class="s-item">《分析Imagery的正确方式——不只是「creates a vivid image」》</div>
+<div class="s-item">《Tone怎么分析——这个词大多数学生只会写不会用》</div>
+<div class="s-item">《Structure分析：为什么作者这样安排章节/段落/诗节》</div>
+<div class="s-item">《用词选择分析（Diction）：怎么从一个词挖出3层含义》</div>
+<div class="s-item">《Symbol和Motif的区别——以及怎么在Essay里分析它们》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(91,63,160,.2);color:#B49FDA">主题与人物</div>
+<div class="s-item">《分析主题不能只说「the theme is...」——正确的展开方式》</div>
+<div class="s-item">《人物分析怎么超越「he is brave」——从性格到作者意图》</div>
+<div class="s-item">《怎么分析一个角色的dramatic function》</div>
+<div class="s-item">《对话和独白怎么分析——不只是复述说了什么》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(91,63,160,.2);color:#B49FDA">诗歌专项</div>
+<div class="s-item">《第一次读到Unseen Poem应该做什么——完整应对步骤》</div>
+<div class="s-item">《诗歌分析：Form和Structure怎么写才能加分》</div>
+<div class="s-item">《Enjambment / Caesura分析：怎么不只是「creates a pause」》</div>
+<div class="s-item">《Volta在诗歌里的作用——以及怎么在Essay里分析它》</div>
+<div class="s-item">《比较两首诗歌：框架、结构、常见错误》</div>
+</div>
+</div></div>
+
+<div class="series-content" id="s2">
+<div class="series-cols">
+<div><div class="s-col-hdr" style="background:rgba(13,140,122,.15);color:#6DD4C4">IGCSE · 0475/0992</div>
+<div class="s-item">《CIE IGCSE Literature：Paper 1 Set Texts怎么备考》（prose和drama分开讲）</div>
+<div class="s-item">《CIE IGCSE：Coursework作文怎么选题和规划》</div>
+<div class="s-item">《CIE IGCSE Paper 3 Poetry：Unseen诗歌完整答题框架》</div>
+<div class="s-item">《CIE Mark Scheme解读：什么样的答案能拿Band 5》</div>
+<div class="s-item">《CIE IGCSE最常见失分原因——考官报告总结》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(13,140,122,.15);color:#6DD4C4">A-Level · 9695</div>
+<div class="s-item">《CIE A-Level Literature：Paper 1 Drama怎么备考》</div>
+<div class="s-item">《CIE A-Level Paper 3 Poetry：从AS到A2的难度变化》</div>
+<div class="s-item">《CIE A-Level Unseen Prose：有限时间内写出高分答案》</div>
+<div class="s-item">《CIE A-Level：Comparative Essay怎么做到真正compare》</div>
+<div class="s-item">《CIE考官想看的「personal response」到底是什么》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(13,140,122,.15);color:#6DD4C4">CIE通用备考</div>
+<div class="s-item">《CIE Literature时间管理：考试中怎么分配每道题的时间》</div>
+<div class="s-item">《CIE真题练习：这道题你会怎么答——完整示范》（可做系列）</div>
+<div class="s-item">《CIE Examiner Report精读：考官在抱怨什么》</div>
+<div class="s-item">《CIE November vs June考卷难度差异》</div>
+</div>
+</div></div>
+
+<div class="series-content" id="s3">
+<div class="series-cols">
+<div><div class="s-col-hdr" style="background:rgba(201,78,53,.15);color:#F0A08C">IGCSE · 4ET1</div>
+<div class="s-item">《Edexcel IGCSE Literature：Component 1 Poetry Anthology备考指南》</div>
+<div class="s-item">《Edexcel IGCSE：Modern Prose/Drama怎么备考》</div>
+<div class="s-item">《Edexcel vs CIE IGCSE Literature：考法有什么核心区别》</div>
+<div class="s-item">《Edexcel IGCSE Mark Scheme：什么决定你在哪个Level》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(201,78,53,.15);color:#F0A08C">A-Level · 9ET0</div>
+<div class="s-item">《Edexcel A-Level Literature：Paper 1 Drama怎么备考》</div>
+<div class="s-item">《Edexcel A-Level：Comparative coursework选题和规划》</div>
+<div class="s-item">《Edexcel A-Level Unseen：poetry和prose分别怎么答》</div>
+<div class="s-item">《怎么在essay里体现「informed personal response」》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(201,78,53,.15);color:#F0A08C">Edexcel通用</div>
+<div class="s-item">《Edexcel考官报告：学生最常犯的错误类型》</div>
+<div class="s-item">《Edexcel真题练习：完整答题示范》（可做系列）</div>
+<div class="s-item">《Edexcel时间管理：考场里怎么分配时间》</div>
+</div>
+</div></div>
+
+<div class="series-content" id="s4">
+<div class="series-cols">
+<div><div class="s-col-hdr" style="background:rgba(29,111,164,.15);color:#7DC4EE">能力差距与过渡</div>
+<div class="s-item">《从IGCSE到A-Level Literature：考官真正期待什么变化》</div>
+<div class="s-item">《IGCSE拿了A*，为什么A-Level第一次考试就掉到C》</div>
+<div class="s-item">《A-Level要求的「independent thinking」是什么意思》</div>
+<div class="s-item">《从IGCSE到A-Level：Essay写法要做哪些根本性改变》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(29,111,164,.15);color:#7DC4EE">Year 12提前准备</div>
+<div class="s-item">《IGCSE结束后的暑假：想读A-Level Literature应该做什么》</div>
+<div class="s-item">《A-Level Literature选课前必须知道的事》</div>
+<div class="s-item">《Year 12第一学期：大多数学生在哪里掉队》</div>
+<div class="s-item">《A-Level Literature读什么课外书能真正帮到考试》</div>
+</div>
+<div><div class="s-col-hdr" style="background:rgba(29,111,164,.15);color:#7DC4EE">KS3早期规划</div>
+<div class="s-item">《Year 9开始为IGCSE Literature做准备：现在最值得培养的能力》</div>
+<div class="s-item">《为什么有些孩子到了IGCSE才发现英语「会说不会写」》</div>
+<div class="s-item">《KS3阶段读哪些书能为Literature考试打基础》</div>
+</div>
+</div></div>
+</div>`};
+
+function ganttRow(label, range, offset, color, owner) {
+  const cols = 13;
+  let cells = `<div class="gantt-label">${label}<span>${owner}</span></div>`;
+  for (let i = 1; i <= cols; i++) {
+    if (i >= range[0] && i < range[1]) {
+      const isFirst = i === range[0];
+      const isLast = i === range[1] - 1;
+      cells += `<div class="gantt-bar" style="background:${color};opacity:.85;border-radius:${isFirst?'4px 0 0 4px':'0'}${isLast?' border-radius:0 4px 4px 0':''}">${isFirst ? '' : ''}</div>`;
+    } else {
+      cells += `<div class="gantt-cell"></div>`;
+    }
+  }
+  return `<div class="gantt-row">${cells}</div>`;
+}
+
+function showD(id) {
+  document.querySelectorAll('.ch-nd,.root-nd,.sub-nd').forEach(n=>n.classList.remove('active'));
+  const nd = document.getElementById('node-'+id);
+  if(nd) nd.classList.add('active');
+  const d = D[id];
+  if(!d) return;
+  document.getElementById('det').innerHTML = `<div>
+    <div class="d-hdr">
+      <div class="d-ey" style="color:${d.color}">${d.ey}</div>
+      <div class="d-ti">${d.ti}</div>
+      <div class="d-desc">${d.desc}</div>
+    </div>
+    ${d.html}
+  </div>`;
+}
+
+function tog(id) {
+  const s = document.getElementById('sub-'+id);
+  if(s) s.classList.toggle('open');
+}
+
+function showSeries(idx) {
+  document.querySelectorAll('.s-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.series-content').forEach((c,i)=>c.classList.toggle('active',i===idx));
+}
+
+document.getElementById('sub-priv').classList.add('open');
+showD('brand');
+</script>
+</body>
+</html>
